@@ -1,16 +1,18 @@
 # Relay
 
-Relay is a computer-use latency prototype with an interactive dispatch board and an optional Windows foreground-window client.
+Relay is a prototype for Scogo AI’s computer-use internship challenge. It includes an interactive dispatch board and an optional Windows foreground-window client. The benchmark uses scripted inputs and simulated planner delays to test overlap and cancellation.
 
 ## Run the demo
 
-Extract the ZIP, then double-click **Start Relay.cmd** on Windows. With Python 3.10 or newer, you can also run the launcher from a terminal.
+Open `docs/index.html` in a recent browser to run typed commands in either mode without installing anything. The hosted demo uses the same standalone file.
 
-```text
-python serve.py --open
+On macOS or Linux, start the local server from the repository root.
+
+```sh
+python3 serve.py --open
 ```
 
-Open [the local demo](http://127.0.0.1:8765) if your browser does not open automatically. The built-in planner needs no account or Python packages. The standalone Relay Demo.html also runs by opening it in a browser. It includes both local execution modes and omits the OpenAI connection. Use the loopback server for the most reliable microphone permission flow. Rebuild the standalone file with `python build_demo.py "Relay Demo.html"`.
+On Windows, double-click **Start Relay.cmd** or run `python serve.py --open`. The server needs Python 3.10 or later. Open [the local demo](http://127.0.0.1:8765) if your browser does not open automatically. Use the local server for the optional OpenAI backend and the browser microphone permission flow. The local planner needs no account or Python packages.
 
 - Choose **Concurrent** or **Sequential**, then run **Dispatch Lake**. The event log records the command, planning, and verified action. Last action measures command commit to board update.
 - Choose **Local + simulated 500 ms**, run another command, then click **Shuffle stations** while planning. Concurrent mode discards the old plan and retries once against the new layout. Sequential mode rejects a stale click.
@@ -50,6 +52,10 @@ python benchmark.py --runs 12 --out benchmark-results.json
 ```
 
 The benchmark drives the same browser engine, canvas observer, pixel locator, and executor as the demo. Both modes use the same planner per trial. Its simulation delays availability of the action by 500 ms and stream completion by an additional 200 ms. Transcript replay injects an interim command 180 ms before the final command. Time starts at final command commit. The benchmark also rotates station coordinates 100 ms after a commit and measures the result. See [FINDINGS.md](FINDINGS.md) for the captured results and their scope. Raw per-trial results are in [benchmark-results.json](benchmark-results.json).
+
+## Hosting
+
+Run `python3 build_demo.py docs/index.html` to regenerate the standalone demo. GitHub Pages can publish `docs/` from the default branch. The hosted demo uses the local pixel locator and the simulated timing option in the browser. The Python backends run locally.
 
 ## How the pipeline works
 

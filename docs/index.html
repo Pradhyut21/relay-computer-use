@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101217">
+  <title>Relay — Computer-use latency lab</title>
+  <style>
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #101217;
+  color: #f2f3f5;
+  --muted: #a5adbb;
+  --line: #2b303a;
+  --panel: #171a21;
+  --green: #a5f4ce;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+button, input, select { font: inherit; }
+button { cursor: pointer; color: inherit; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.masthead { height: 66px; display: flex; align-items: center; justify-content: space-between; padding: 0 max(24px, calc((100vw - 1180px)/2)); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 700; letter-spacing: -.5px; }
+.logo { display: grid; place-items: center; width: 31px; height: 31px; background: var(--green); color: #12251d; border-radius: 7px; font-size: 23px; }
+.header-right, .state { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: #80e9b4; box-shadow: 0 0 10px #80e9b458; }
+main { width: min(1180px, calc(100% - 48px)); margin: 46px auto 60px; }
+.intro { display: flex; gap: 20px; align-items: end; justify-content: space-between; margin-bottom: 28px; }
+h1 { font-size: clamp(29px, 4vw, 43px); font-weight: 650; letter-spacing: -.045em; margin: 0 0 7px; }
+.intro p { color: var(--muted); margin: 0; font-size: 15px; }
+.segmented { white-space: nowrap; padding: 4px; background: #15181e; border: 1px solid var(--line); border-radius: 9px; display: flex; }
+.segmented button { padding: 7px 12px; border: 0; background: transparent; border-radius: 6px; font-size: 13px; color: var(--muted); }
+.segmented button[aria-pressed="true"] { color: #edfff5; background: #303c39; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(290px, 1fr); gap: 16px; align-items: stretch; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.panel-header { min-height: 52px; display: flex; padding: 0 17px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+h2 { font-weight: 600; font-size: 14px; margin: 0; }
+h2 span { color: var(--green); margin-right: 7px; font-family: ui-monospace, monospace; }
+.viewport { position: relative; margin: 12px 12px 0; overflow: hidden; border: 1px solid #323944; border-radius: 8px; }
+canvas { display: block; width: 100%; height: auto; }
+#cursor { position: absolute; transform: translate(-50%, -50%); width: 25px; height: 25px; pointer-events: none; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 4px #85f1bd76; }
+.controls { min-height: 49px; padding: 4px 14px 4px 17px; display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 12px; }
+.controls div { display: flex; gap: 4px; }
+.quiet { background: transparent; border: 0; padding: 5px 7px; border-radius: 5px; color: var(--muted); font-size: 12px; }
+.quiet:hover { background: #292f39; color: #fff; }
+.command-body { padding: 18px 17px 14px; }
+label { display: block; color: #dce0e8; font-size: 13px; font-weight: 600; margin-bottom: 7px; }
+input, select { color: #f2f3f5; background: #111319; border: 1px solid #373f4c; border-radius: 7px; padding: 10px; width: 100%; font-size: 14px; }
+input::placeholder { color: #929ba9; }
+.command-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 9px; }
+.command-buttons button { min-height: 39px; border-radius: 7px; border: 1px solid #3c4653; font-size: 13px; font-weight: 650; }
+.voice { background: #242a34; }
+.voice[aria-pressed=true] { color: #ffaeac; }
+.primary { background: var(--green); color: #132a20; }
+.primary span { margin-left: 6px; }
+.examples { margin: 13px 0 19px; display: flex; flex-wrap: wrap; gap: 5px; }
+.examples button { font-size: 12px; padding: 5px 9px; border: 1px solid #373f4c; background: #1b1f28; border-radius: 6px; color: #d3d8e0; }
+.examples button:hover, .voice:hover { background: #303844; }
+.field { padding-top: 15px; border-top: 1px solid var(--line); }
+#status { min-height: 20px; color: var(--muted); margin: 14px 0 0; font-size: 13px; overflow-wrap: anywhere; }
+.metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; }
+.metrics div { padding: 13px 17px 15px; background: var(--panel); border: 1px solid var(--line); border-radius: 9px; }
+.metrics span { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+.metrics strong { font-size: 26px; font-weight: 550; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+#latency { color: var(--green); }
+ol { margin: 0; padding: 4px 17px; max-height: 210px; overflow: auto; list-style: none; }
+li { padding: 9px 0; border-bottom: 1px solid var(--line); color: #d3d9e4; font-size: 13px; overflow-wrap: anywhere; }
+li:last-child { border: 0; }
+li time { color: var(--muted); font-family: ui-monospace, monospace; margin-right: 13px; }
+li.empty { color: var(--muted); }
+@media (max-width: 795px) {
+  .layout { grid-template-columns: 1fr; }
+  .intro { align-items: start; flex-direction: column; }
+}
+@media (max-width: 465px) {
+  main { width: calc(100% - 24px); margin-top: 26px; }
+  .masthead { padding: 0 12px; }
+  .metrics { grid-template-columns: 1fr 1fr; }
+  .metrics strong { font-size: 22px; }
+}
+</style>
+  <script type="module">
+const now = () => performance.now();
+const normalize = text => text.trim().toLowerCase().replace(/[.!?]+$/, '');
+
+function wait(ms, signal) {
+  if (signal?.aborted) return Promise.reject(signal.reason);
+  if (!ms) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const abort = () => {
+      clearTimeout(timer);
+      reject(signal.reason);
+    };
+    const timer = setTimeout(() => {
+      signal?.removeEventListener('abort', abort);
+      resolve();
+    }, ms);
+    signal?.addEventListener('abort', abort, { once: true });
+  });
+}
+
+class Agent {
+  constructor({ mode, plan, execute, emit = () => {}, eligible = Boolean }) {
+    Object.assign(this, { mode, plan, execute, emit, eligible });
+    this.stats = { observed: 0, superseded: 0, requests: 0, aborted: 0, stale: 0, actions: 0, peakInFlight: 0 };
+    this.listeners = new Set();
+    this.sequence = 0;
+  }
+
+  observe(frame) {
+    if (!frame) return;
+    if (this.frame && this.frame.id !== this.consumed) this.stats.superseded++;
+    this.frame = { ...frame, id: ++this.sequence };
+    this.stats.observed++;
+    for (const read of this.listeners) read(this.frame);
+    this.listeners.clear();
+    const job = this.current;
+    if (this.mode === 'pipeline' && job?.frame?.revision < frame.revision && !job.retries) {
+      this.retry(job, frame.revision, 'Station layout changed');
+    }
+  }
+
+  nextFrame(signal) {
+    return new Promise((resolve, reject) => {
+      const read = frame => {
+        signal.removeEventListener('abort', abort);
+        resolve(frame);
+      };
+      const abort = () => {
+        this.listeners.delete(read);
+        reject(signal.reason);
+      };
+      if (signal.aborted) return abort();
+      this.listeners.add(read);
+      signal.addEventListener('abort', abort, { once: true });
+    });
+  }
+
+  interrupt(text = '') {
+    if (this.current?.text === normalize(text)) return;
+    this.cancel('Superseded by a newer instruction');
+  }
+
+  preview(text) {
+    text = normalize(text);
+    this.interrupt(text);
+    if (this.mode !== 'pipeline' || this.current || this.speculated || !this.eligible(text)) return;
+    this.speculated = true;
+    this.start(text);
+  }
+
+  commit(text) {
+    text = normalize(text);
+    this.interrupt(text);
+    this.speculated = false;
+    const job = this.current ?? this.start(text);
+    if (job.committedAt === undefined) {
+      job.committedAt = now();
+      this.emit('commit', text);
+      if (job.error) this.finish(job, job.error);
+      else if (job.action) this.apply(job);
+    }
+    return job.done;
+  }
+
+  cancel(reason = 'Cancelled') {
+    if (this.current) this.finish(this.current, { status: 'cancelled', reason });
+  }
+
+  reset() {
+    this.cancel();
+    this.speculated = false;
+  }
+
+  start(text) {
+    const job = { text, controller: new AbortController(), retries: 0 };
+    job.done = new Promise(resolve => { job.resolve = resolve; });
+    this.current = job;
+    this.running ??= this.pump();
+    return job;
+  }
+
+  async pump() {
+    try {
+      while (this.current && !this.current.action && !this.current.error) {
+        const job = this.current;
+        await this.infer(job);
+      }
+    } finally {
+      this.running = undefined;
+    }
+  }
+
+  async infer(job) {
+    const attempt = new AbortController();
+    job.attempt = attempt;
+    const signal = AbortSignal.any([job.controller.signal, attempt.signal]);
+    try {
+      let frame = this.mode === 'pipeline' && this.frame
+        ? this.frame
+        : await this.nextFrame(signal);
+      while (frame.revision < job.minimumRevision) frame = await this.nextFrame(signal);
+      if (signal.aborted) return;
+      this.consumed = frame.id;
+      job.frame = frame;
+      this.stats.requests++;
+      this.stats.peakInFlight = 1;
+      this.emit('infer', job.text);
+      let action;
+      for await (const part of this.plan(frame, job.text, signal)) {
+        action = part;
+        if (this.mode === 'pipeline') break;
+      }
+      if (signal.aborted || this.current !== job) return;
+      if (!action) throw new Error('No matching control found');
+      job.action = action;
+      if (job.committedAt !== undefined) this.apply(job);
+    } catch (error) {
+      if (signal.aborted || this.current !== job) return;
+      job.error = { status: 'rejected', reason: error.message };
+      if (job.committedAt !== undefined) this.finish(job, job.error);
+    }
+  }
+
+  apply(job) {
+    if (this.current !== job || job.controller.signal.aborted) return;
+    let result;
+    try {
+      result = this.execute(job.action, job.frame);
+    } catch (error) {
+      this.finish(job, { status: 'rejected', reason: error.message });
+      return;
+    }
+    if (result.status === 'stale') {
+      if (this.mode === 'pipeline' && !job.retries) {
+        this.retry(job, result.revision, result.reason);
+        return;
+      }
+      this.stats.stale++;
+    }
+    if (result.status === 'applied') this.stats.actions++;
+    this.finish(job, result);
+  }
+
+  retry(job, revision, reason) {
+    this.stats.stale++;
+    job.retries++;
+    job.action = undefined;
+    job.error = undefined;
+    job.minimumRevision = revision;
+    job.attempt?.abort();
+    this.emit('stale', reason);
+    this.running ??= this.pump();
+  }
+
+  finish(job, result) {
+    if (this.current !== job) return;
+    this.current = undefined;
+    if (result.status === 'cancelled') this.stats.aborted++;
+    job.controller.abort();
+    const latency = job.committedAt === undefined ? null : now() - job.committedAt;
+    this.emit(result.status, result.reason ?? result.target);
+    job.resolve({ ...result, latency });
+  }
+}
+
+
+const WIDTH = 800;
+const HEIGHT = 450;
+const TARGETS = {
+  lake: { name: 'Lake', color: '#62e9b4', rgb: [98, 233, 180], detail: 'READY', tag: 'LK' },
+  ember: { name: 'Ember', color: '#ff9b7a', rgb: [255, 155, 122], detail: 'READY', tag: 'EM' },
+  iris: { name: 'Iris', color: '#bfb0ff', rgb: [191, 176, 255], detail: 'READY', tag: 'IR' },
+  solar: { name: 'Solar', color: '#ffe18a', rgb: [255, 225, 138], detail: 'READY', tag: 'SL' },
+};
+
+function label(ctx, text, x, y, font, color) {
+  ctx.font = font;
+  ctx.fillStyle = color;
+  ctx.fillText(text, x, y);
+}
+
+function box(ctx, x, y, w, h, radius, fill, border) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, radius);
+  ctx.fillStyle = fill;
+  ctx.fill();
+  if (border) {
+    ctx.strokeStyle = border;
+    ctx.stroke();
+  }
+}
+
+class Workspace {
+  constructor(canvas) {
+    canvas.width = WIDTH;
+    canvas.height = HEIGHT;
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d', { willReadFrequently: true });
+    this.order = Object.keys(TARGETS);
+    this.active = new Set();
+    this.revision = 0;
+    this.draw();
+  }
+
+  shuffle() {
+    this.order.unshift(this.order.pop());
+    this.revision++;
+    this.draw();
+  }
+
+  reset() {
+    this.order = Object.keys(TARGETS);
+    this.active.clear();
+    this.last = undefined;
+    this.revision++;
+    this.draw();
+  }
+
+  controls() {
+    return this.order.map((target, i) => ({
+      target, x: 48 + (i % 2) * 360, y: 154 + Math.floor(i / 2) * 115, w: 344, h: 98,
+    }));
+  }
+
+  draw() {
+    const ctx = this.ctx;
+    ctx.fillStyle = '#15181e';
+    ctx.fillRect(0, 0, WIDTH, HEIGHT);
+    ctx.fillStyle = '#1b1f27';
+    ctx.fillRect(0, 0, WIDTH, 42);
+    for (let i = 0; i < 3; i++) {
+      ctx.beginPath();
+      ctx.arc(19 + i * 13, 21, 3.5, 0, 2 * Math.PI);
+      ctx.fillStyle = '#697180';
+      ctx.fill();
+    }
+    label(ctx, 'relay / workspace', 326, 26, '13px ui-monospace, monospace', '#a3a9b5');
+    label(ctx, 'Dispatch board', 48, 104, '600 32px system-ui', '#f1f2f1');
+    label(ctx, 'Select a station to dispatch it.', 49, 130, '15px system-ui', '#9da5b4');
+    for (const { target, x, y, w, h } of this.controls()) {
+      const item = TARGETS[target];
+      const active = this.active.has(target);
+      box(ctx, x, y, w, h, 10, active ? '#232c2b' : '#1e232c', active ? '#4e7868' : '#363e4a');
+      box(ctx, x + 16, y + 20, 46, 46, 8, '#313843');
+      label(ctx, item.tag, x + 29, y + 49, '600 14px ui-monospace, monospace', '#f1f2f1');
+      label(ctx, item.name, x + 77, y + 38, '600 19px system-ui', '#f1f2f1');
+      label(ctx, active ? 'DISPATCHED' : item.detail, x + 78, y + 62, '11px ui-monospace, monospace', '#a2aab9');
+      ctx.beginPath();
+      ctx.arc(x + w - 29, y + 39, 8, 0, 2 * Math.PI);
+      ctx.fillStyle = item.color;
+      ctx.fill();
+    }
+    label(ctx, this.last ? `Last dispatched · ${TARGETS[this.last].name}` : 'Awaiting dispatch', 48, 415, '14px ui-monospace, monospace', '#a2aab9');
+    label(ctx, `${this.active.size} / 4 dispatched`, 610, 415, '14px ui-monospace, monospace', '#a2aab9');
+  }
+
+  snapshot(vision = false) {
+    return {
+      revision: this.revision,
+      pixels: this.ctx.getImageData(0, 0, WIDTH, HEIGHT),
+      image: vision ? this.canvas.toDataURL('image/jpeg', 0.85) : undefined,
+    };
+  }
+
+  execute(action, frame) {
+    if (frame.revision !== this.revision) return { status: 'stale', reason: 'Station layout changed', revision: this.revision };
+    const { target, x, y } = action;
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return { status: 'rejected', reason: 'Invalid click coordinates' };
+    const hit = this.controls().find(control =>
+      x >= control.x && x < control.x + control.w && y >= control.y && y < control.y + control.h);
+    if (!hit || hit.target !== target) return { status: 'rejected', reason: 'Coordinates missed the requested station' };
+    this.active.add(target);
+    this.last = target;
+    this.revision++;
+    this.draw();
+    return { status: 'applied', target, x, y };
+  }
+}
+
+function requestedTarget(text) {
+  const normalized = text.toLowerCase().replace(/[.!?]+$/, '').trim();
+  const correction = normalized.split(/\b(?:actually|instead choose|make that|no,)\s+/).at(-1).trim();
+  const pairs = correction.match(/^(?:(?:please )?(?:click(?: on)?|select|dispatch|activate|open) )?(?:the )?(lake|ember|iris|solar)(?: station)?(?: please)?$/);
+  return pairs?.[1];
+}
+
+async function* localPlan(frame, text, signal, delay = {}) {
+  const target = requestedTarget(text);
+  if (!target) return;
+  await wait(delay.action, signal);
+  const { data, width, height } = frame.pixels;
+  const [r, g, b] = TARGETS[target].rgb;
+  let xSum = 0;
+  let ySum = 0;
+  let hits = 0;
+  for (let y = 2; y < height; y += 3) {
+    for (let x = 2; x < width; x += 3) {
+      const i = (y * width + x) * 4;
+      if (data[i] === r && data[i + 1] === g && data[i + 2] === b) {
+        xSum += x;
+        ySum += y;
+        hits++;
+      }
+    }
+  }
+  if (hits > 6) yield { target, x: Math.round(xSum / hits), y: Math.round(ySum / hits) };
+  await wait(delay.tail, signal);
+}
+
+async function* cloudPlan(frame, text, signal) {
+  const target = requestedTarget(text);
+  if (!target) return;
+  const response = await fetch('/api/plan', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    signal,
+    body: JSON.stringify({ image: frame.image, target }),
+  });
+  if (!response.ok) throw new Error((await response.json()).error ?? 'Vision request failed');
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+  let buffer = '';
+  try {
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += value;
+      const lines = buffer.split('\n');
+      buffer = lines.pop();
+      for (const line of lines) {
+        const event = JSON.parse(line);
+        if (event.error) throw new Error(event.error);
+        if (event.action) yield { ...event.action, target };
+      }
+    }
+  } finally {
+    await reader.cancel().catch(() => {});
+    reader.releaseLock();
+  }
+}
+
+
+const element = id => document.getElementById(id);
+const workspace = new Workspace(element('board'));
+const instruction = element('instruction');
+const backend = element('backend');
+const status = element('status');
+const events = element('events');
+const cursor = element('cursor');
+const mic = element('voice');
+let agent;
+let mode = 'pipeline';
+let sample;
+let cursorTimer;
+let version = 0;
+
+const descriptions = {
+  infer: 'Planner started',
+  commit: 'Instruction committed',
+  applied: 'Action verified',
+  stale: 'Stale action discarded',
+  cancelled: 'Instruction cancelled',
+  rejected: 'Action rejected',
+};
+
+function log(event, detail) {
+  events.querySelector('.empty')?.remove();
+  const line = document.createElement('li');
+  const time = document.createElement('time');
+  time.textContent = new Date().toLocaleTimeString([], { hour12: false });
+  line.append(time, descriptions[event] + (detail ? ` · ${detail}` : ''));
+  events.prepend(line);
+  if (events.childElementCount > 30) events.lastElementChild.remove();
+  if (event === 'infer') status.textContent = 'Locating station…';
+}
+
+function observe() {
+  const vision = backend.value === 'cloud';
+  if (sample?.revision !== workspace.revision || (vision && !sample.image)) sample = workspace.snapshot(vision);
+  agent.observe(sample);
+}
+
+function connect() {
+  version++;
+  agent?.reset();
+  const planner = backend.value === 'cloud' ? cloudPlan : (frame, text, signal) =>
+    localPlan(frame, text, signal, backend.value === 'simulated' ? { action: 500, tail: 200 } : {});
+  agent = new Agent({
+    mode, plan: planner, emit: log, eligible: text => Boolean(requestedTarget(text)),
+    execute: (action, frame) => workspace.execute(action, frame),
+  });
+  element('pipeline').setAttribute('aria-pressed', String(mode === 'pipeline'));
+  element('sequential').setAttribute('aria-pressed', String(mode === 'sequential'));
+  element('latency').textContent = '—';
+  status.textContent = 'Ready for an instruction.';
+  observe();
+}
+
+async function run(text) {
+  if (!text.trim()) return;
+  const ticket = ++version;
+  const result = await agent.commit(text);
+  if (ticket !== version) return;
+  if (result.status === 'applied') {
+    element('latency').textContent = `${result.latency.toFixed(1)} ms`;
+    status.textContent = `${TARGETS[result.target].name} dispatched.`;
+    cursor.style.left = `${result.x / WIDTH * 100}%`;
+    cursor.style.top = `${result.y / HEIGHT * 100}%`;
+    cursor.hidden = false;
+    clearTimeout(cursorTimer);
+    cursorTimer = setTimeout(() => { cursor.hidden = true; }, 1400);
+    observe();
+  } else {
+    status.textContent = result.reason;
+  }
+}
+
+element('command-form').addEventListener('submit', event => {
+  event.preventDefault();
+  stopVoice();
+  run(instruction.value);
+});
+document.querySelectorAll('[data-command]').forEach(button => button.addEventListener('click', () => {
+  stopVoice();
+  instruction.value = button.dataset.command;
+  run(instruction.value);
+}));
+for (const name of ['pipeline', 'sequential']) {
+  element(name).addEventListener('click', () => {
+    if (mode === name) return;
+    stopVoice();
+    mode = name;
+    connect();
+  });
+}
+backend.addEventListener('change', () => {
+  stopVoice();
+  connect();
+});
+element('shuffle').addEventListener('click', () => {
+  workspace.shuffle();
+  cursor.hidden = true;
+  observe();
+});
+element('reset').addEventListener('click', () => {
+  stopVoice();
+  workspace.reset();
+  cursor.hidden = true;
+  connect();
+});
+element('clear').addEventListener('click', () => {
+  const empty = document.createElement('li');
+  empty.className = 'empty';
+  empty.textContent = 'Events appear when you run a command.';
+  events.replaceChildren(empty);
+});
+
+let recognition;
+function stopVoice() {
+  if (!recognition) return;
+  const request = recognition;
+  recognition = undefined;
+  request.abort();
+  agent.reset();
+  mic.setAttribute('aria-pressed', 'false');
+  mic.textContent = '◉   Use mic';
+}
+mic.addEventListener('click', () => {
+  if (recognition) {
+    stopVoice();
+    status.textContent = 'Microphone stopped.';
+    return;
+  }
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!Recognition) {
+    status.textContent = 'Speech recognition is unavailable in this browser. Type an instruction or try Chrome.';
+    return;
+  }
+  version++;
+  agent.reset();
+  const request = new Recognition();
+  recognition = request;
+  request.lang = 'en-US';
+  request.interimResults = true;
+  request.onresult = event => {
+    if (recognition !== request) return;
+    const result = event.results[event.results.length - 1];
+    const text = result[0].transcript.trim();
+    instruction.value = text;
+    if (result.isFinal) {
+      recognition = undefined;
+      request.stop();
+      mic.setAttribute('aria-pressed', 'false');
+      mic.textContent = '◉   Use mic';
+      run(text);
+    } else {
+      agent.preview(text);
+    }
+  };
+  request.onerror = event => {
+    if (recognition !== request) return;
+    stopVoice();
+    status.textContent = `Microphone unavailable (${event.error}). You can type an instruction.`;
+  };
+  request.onend = () => {
+    if (recognition !== request) return;
+    stopVoice();
+    status.textContent = 'No final command received.';
+  };
+  try {
+    request.start();
+    status.textContent = 'Listening…';
+    mic.setAttribute('aria-pressed', 'true');
+    mic.textContent = '■   Stop mic';
+  } catch (error) {
+    stopVoice();
+    status.textContent = error.message;
+  }
+});
+
+Promise.resolve({ json: () => ({ vision: false }) }).then(response => response.json()).then(config => {
+  if (config.vision) {
+    const option = backend.querySelector('[value=cloud]');
+    option.disabled = false;
+    option.textContent = `OpenAI · ${config.model}`;
+  }
+}).catch(() => {});
+
+connect();
+setInterval(observe, 1000 / 30);
+setInterval(() => {
+  element('actions').textContent = agent.stats.actions;
+  element('requests').textContent = agent.stats.requests;
+  element('frames').textContent = agent.stats.superseded;
+}, 200);
+</script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="logo" aria-hidden="true">↯</span>Relay</div>
+    <div class="header-right"><span class="dot"></span><span>Local session</span></div>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <h1>Computer-use latency lab</h1>
+        <p>Dispatch a station by voice or text, then see how long the action took.</p>
+      </div>
+      <div class="segmented" role="group" aria-label="Execution mode">
+        <button id="pipeline" aria-pressed="true">Concurrent</button>
+        <button id="sequential" aria-pressed="false">Sequential</button>
+      </div>
+    </div>
+    <div class="layout">
+      <section class="panel monitor" aria-labelledby="monitor-heading">
+        <div class="panel-header">
+          <h2 id="monitor-heading"><span aria-hidden="true">◎</span> Workspace feed</h2>
+          <span class="state"><span class="dot"></span> Live</span>
+        </div>
+        <div class="viewport" id="viewport">
+          <canvas id="board" role="img" aria-label="Dispatch board with Lake, Ember, Iris and Solar stations"></canvas>
+          <span id="cursor" hidden aria-hidden="true"></span>
+        </div>
+        <div class="controls">
+          <span id="source-label">Dispatch board</span>
+          <div><button id="shuffle" class="quiet">Shuffle stations</button><button id="reset" class="quiet">Reset</button></div>
+        </div>
+      </section>
+      <section class="panel command" aria-labelledby="command-heading">
+        <div class="panel-header"><h2 id="command-heading"><span aria-hidden="true">›_</span> Command</h2></div>
+        <div class="command-body">
+          <form id="command-form">
+            <label for="instruction">Instruction</label>
+            <input id="instruction" name="instruction" autocomplete="off" maxlength="160" placeholder="e.g. Dispatch Lake">
+            <div class="command-buttons">
+              <button class="voice" type="button" id="voice" aria-pressed="false">◉ &nbsp; Use mic</button>
+              <button class="primary" type="submit">Run <span aria-hidden="true">↵</span></button>
+            </div>
+          </form>
+          <div class="examples" aria-label="Example commands">
+            <button data-command="Dispatch Lake">Lake</button>
+            <button data-command="Dispatch Ember">Ember</button>
+            <button data-command="Dispatch Iris">Iris</button>
+            <button data-command="Dispatch Solar">Solar</button>
+          </div>
+          <div class="field">
+            <label for="backend">Planner</label>
+            <select id="backend">
+              <option value="local">Local pixel locator</option>
+              <option value="simulated">Local + simulated 500 ms</option>
+              <option value="cloud" disabled>OpenAI vision</option>
+            </select>
+          </div>
+          <p id="status" role="status">Ready for an instruction.</p>
+        </div>
+      </section>
+    </div>
+    <section class="metrics" aria-label="Session metrics">
+      <div><span>Last action</span><strong id="latency">—</strong></div>
+      <div><span>Successful actions</span><strong id="actions">0</strong></div>
+      <div><span>Planner requests</span><strong id="requests">0</strong></div>
+      <div><span>Frames replaced</span><strong id="frames">0</strong></div>
+    </section>
+    <section class="panel trace" aria-labelledby="events-heading">
+      <div class="panel-header">
+        <h2 id="events-heading"><span aria-hidden="true">≋</span> Event log</h2>
+        <button id="clear" class="quiet">Clear</button>
+      </div>
+      <ol id="events"><li class="empty">Events appear when you run a command.</li></ol>
+    </section>
+  </main>
+</body>
+</html>
