@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101217">
+  <title>Relay — Computer-use latency lab</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.mjs" type="module"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="logo" aria-hidden="true">↯</span>Relay</div>
+    <div class="header-right"><span class="dot"></span><span>Local session</span></div>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <h1>Computer-use latency lab</h1>
+        <p>Dispatch a station by voice or text, then see how long the action took.</p>
+      </div>
+      <div class="segmented" role="group" aria-label="Execution mode">
+        <button id="pipeline" aria-pressed="true">Concurrent</button>
+        <button id="sequential" aria-pressed="false">Sequential</button>
+      </div>
+    </div>
+    <div class="layout">
+      <section class="panel monitor" aria-labelledby="monitor-heading">
+        <div class="panel-header">
+          <h2 id="monitor-heading"><span aria-hidden="true">◎</span> Workspace feed</h2>
+          <span class="state"><span class="dot"></span> Live</span>
+        </div>
+        <div class="viewport" id="viewport">
+          <canvas id="board" role="img" aria-label="Dispatch board with Lake, Ember, Iris and Solar stations"></canvas>
+          <span id="cursor" hidden aria-hidden="true"></span>
+        </div>
+        <div class="controls">
+          <span id="source-label">Dispatch board</span>
+          <div><button id="shuffle" class="quiet">Shuffle stations</button><button id="reset" class="quiet">Reset</button></div>
+        </div>
+      </section>
+      <section class="panel command" aria-labelledby="command-heading">
+        <div class="panel-header"><h2 id="command-heading"><span aria-hidden="true">›_</span> Command</h2></div>
+        <div class="command-body">
+          <form id="command-form">
+            <label for="instruction">Instruction</label>
+            <input id="instruction" name="instruction" autocomplete="off" maxlength="160" placeholder="e.g. Dispatch Lake">
+            <div class="command-buttons">
+              <button class="voice" type="button" id="voice" aria-pressed="false">◉ &nbsp; Use mic</button>
+              <button class="primary" type="submit">Run <span aria-hidden="true">↵</span></button>
+            </div>
+          </form>
+          <div class="examples" aria-label="Example commands">
+            <button data-command="Dispatch Lake">Lake</button>
+            <button data-command="Dispatch Ember">Ember</button>
+            <button data-command="Dispatch Iris">Iris</button>
+            <button data-command="Dispatch Solar">Solar</button>
+          </div>
+          <div class="field">
+            <label for="backend">Planner</label>
+            <select id="backend">
+              <option value="local">Local pixel locator</option>
+              <option value="simulated">Local + simulated 500 ms</option>
+              <option value="cloud" disabled>OpenAI vision</option>
+            </select>
+          </div>
+          <p id="status" role="status">Ready for an instruction.</p>
+        </div>
+      </section>
+    </div>
+    <section class="metrics" aria-label="Session metrics">
+      <div><span>Last action</span><strong id="latency">—</strong></div>
+      <div><span>Successful actions</span><strong id="actions">0</strong></div>
+      <div><span>Planner requests</span><strong id="requests">0</strong></div>
+      <div><span>Frames replaced</span><strong id="frames">0</strong></div>
+    </section>
+    <section class="panel trace" aria-labelledby="events-heading">
+      <div class="panel-header">
+        <h2 id="events-heading"><span aria-hidden="true">≋</span> Event log</h2>
+        <button id="clear" class="quiet">Clear</button>
+      </div>
+      <ol id="events"><li class="empty">Events appear when you run a command.</li></ol>
+    </section>
+  </main>
+</body>
+</html>

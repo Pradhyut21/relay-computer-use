@@ -1,0 +1,2322 @@
+{
+  "measuredAt": "2026-12-18T14:43:47.960Z",
+  "targetObserverFps": 30,
+  "simulatedActionMs": 500,
+  "simulatedTailMs": 200,
+  "interimLeadMs": 180,
+  "summary": [
+    {
+      "case": "Local typed",
+      "mode": "pipeline",
+      "runs": 12,
+      "applied": 12,
+      "p50Ms": 0.7,
+      "p95Ms": 3,
+      "underOneSecond": 12,
+      "plannerRequests": 12,
+      "staleActions": 0,
+      "cancelledPlans": 0,
+      "observedFrames": 24,
+      "replacedFrames": 12,
+      "peakInFlight": 1
+    },
+    {
+      "case": "Local typed",
+      "mode": "sequential",
+      "runs": 12,
+      "applied": 12,
+      "p50Ms": 34.6,
+      "p95Ms": 42.9,
+      "underOneSecond": 12,
+      "plannerRequests": 12,
+      "staleActions": 0,
+      "cancelledPlans": 0,
+      "observedFrames": 36,
+      "replacedFrames": 24,
+      "peakInFlight": 1
+    },
+    {
+      "case": "Simulated typed",
+      "mode": "pipeline",
+      "runs": 12,
+      "applied": 12,
+      "p50Ms": 504.3,
+      "p95Ms": 516.6,
+      "underOneSecond": 12,
+      "plannerRequests": 12,
+      "staleActions": 0,
+      "cancelledPlans": 0,
+      "observedFrames": 204,
+      "replacedFrames": 180,
+      "peakInFlight": 1
+    },
+    {
+      "case": "Simulated typed",
+      "mode": "sequential",
+      "runs": 12,
+      "applied": 12,
+      "p50Ms": 750.4,
+      "p95Ms": 752.5,
+      "underOneSecond": 12,
+      "plannerRequests": 12,
+      "staleActions": 0,
+      "cancelledPlans": 0,
+      "observedFrames": 290,
+      "replacedFrames": 266,
+      "peakInFlight": 1
+    },
+    {
+      "case": "Simulated stable transcript",
+      "mode": "pipeline",
+      "runs": 12,
+      "applied": 12,
+      "p50Ms": 317.4,
+      "p95Ms": 332,
+      "underOneSecond": 12,
+      "plannerRequests": 12,
+      "staleActions": 0,
+      "cancelledPlans": 0,
+      "observedFrames": 192,
+      "replacedFrames": 168,
+      "peakInFlight": 1
+    },
+    {
+      "case": "Simulated stable transcript",
+      "mode": "sequential",
+      "runs": 12,
+      "applied": 12,
+      "p50Ms": 729.8,
+      "p95Ms": 749.3,
+      "underOneSecond": 12,
+      "plannerRequests": 12,
+      "staleActions": 0,
+      "cancelledPlans": 0,
+      "observedFrames": 333,
+      "replacedFrames": 309,
+      "peakInFlight": 1
+    },
+    {
+      "case": "Simulated corrected transcript",
+      "mode": "pipeline",
+      "runs": 12,
+      "applied": 12,
+      "p50Ms": 508.7,
+      "p95Ms": 531.4,
+      "underOneSecond": 12,
+      "plannerRequests": 24,
+      "staleActions": 0,
+      "cancelledPlans": 12,
+      "observedFrames": 256,
+      "replacedFrames": 220,
+      "peakInFlight": 1
+    },
+    {
+      "case": "Simulated corrected transcript",
+      "mode": "sequential",
+      "runs": 12,
+      "applied": 12,
+      "p50Ms": 733,
+      "p95Ms": 751.5,
+      "underOneSecond": 12,
+      "plannerRequests": 12,
+      "staleActions": 0,
+      "cancelledPlans": 0,
+      "observedFrames": 339,
+      "replacedFrames": 315,
+      "peakInFlight": 1
+    },
+    {
+      "case": "Simulated moving control",
+      "mode": "pipeline",
+      "runs": 12,
+      "applied": 12,
+      "p50Ms": 635.4,
+      "p95Ms": 652.3,
+      "underOneSecond": 12,
+      "plannerRequests": 24,
+      "staleActions": 12,
+      "cancelledPlans": 0,
+      "observedFrames": 252,
+      "replacedFrames": 216,
+      "peakInFlight": 1
+    },
+    {
+      "case": "Simulated moving control",
+      "mode": "sequential",
+      "runs": 12,
+      "applied": 0,
+      "p50Ms": null,
+      "p95Ms": null,
+      "underOneSecond": 0,
+      "plannerRequests": 12,
+      "staleActions": 12,
+      "cancelledPlans": 0,
+      "observedFrames": 291,
+      "replacedFrames": 267,
+      "peakInFlight": 1
+    }
+  ],
+  "trials": [
+    {
+      "case": "Local typed",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 42.90000000037253,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 93.20000000018626,
+      "stats": {
+        "observed": 3,
+        "superseded": 2,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Local typed",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 3,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 49.799999999813735,
+      "stats": {
+        "observed": 2,
+        "superseded": 1,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Local typed",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 3,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 42.90000000037253,
+      "stats": {
+        "observed": 2,
+        "superseded": 1,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Local typed",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 34.700000000186265,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 77.29999999981374,
+      "stats": {
+        "observed": 3,
+        "superseded": 2,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Local typed",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 32.59999999962747,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 76.5,
+      "stats": {
+        "observed": 3,
+        "superseded": 2,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Local typed",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 0.7000000001862645,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 45.90000000037253,
+      "stats": {
+        "observed": 2,
+        "superseded": 1,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Local typed",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 0.7000000001862645,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 44.10000000055879,
+      "stats": {
+        "observed": 2,
+        "superseded": 1,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Local typed",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 34.69999999925494,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 75.8999999994412,
+      "stats": {
+        "observed": 3,
+        "superseded": 2,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Local typed",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 34.60000000055879,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 80.40000000037253,
+      "stats": {
+        "observed": 3,
+        "superseded": 2,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Local typed",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 0.7999999998137355,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 44.299999999813735,
+      "stats": {
+        "observed": 2,
+        "superseded": 1,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Local typed",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 0.7000000001862645,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 41.60000000055879,
+      "stats": {
+        "observed": 2,
+        "superseded": 1,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Local typed",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 31.5,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 79.59999999962747,
+      "stats": {
+        "observed": 3,
+        "superseded": 2,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Local typed",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 36,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 81,
+      "stats": {
+        "observed": 3,
+        "superseded": 2,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Local typed",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 0.6999999992549419,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 44.09999999962747,
+      "stats": {
+        "observed": 2,
+        "superseded": 1,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Local typed",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 0.7000000001862645,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 45.799999999813735,
+      "stats": {
+        "observed": 2,
+        "superseded": 1,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Local typed",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 35.80000000074506,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 81.90000000037253,
+      "stats": {
+        "observed": 3,
+        "superseded": 2,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Local typed",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 31.5,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 74.20000000018626,
+      "stats": {
+        "observed": 3,
+        "superseded": 2,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Local typed",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 1.7999999998137355,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 51.5,
+      "stats": {
+        "observed": 2,
+        "superseded": 1,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Local typed",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 0.7000000001862645,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 40.200000000186265,
+      "stats": {
+        "observed": 2,
+        "superseded": 1,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Local typed",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 32.40000000037253,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 81.90000000037253,
+      "stats": {
+        "observed": 3,
+        "superseded": 2,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Local typed",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 36.200000000186265,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 77.59999999962747,
+      "stats": {
+        "observed": 3,
+        "superseded": 2,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Local typed",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 1.3999999994412065,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 44.39999999944121,
+      "stats": {
+        "observed": 2,
+        "superseded": 1,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Local typed",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 1.1000000005587935,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 42.60000000055879,
+      "stats": {
+        "observed": 2,
+        "superseded": 1,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Local typed",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 32.60000000055879,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 75.6000000005588,
+      "stats": {
+        "observed": 3,
+        "superseded": 2,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated typed",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 752.5,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 794.5,
+      "stats": {
+        "observed": 24,
+        "superseded": 22,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated typed",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 502.09999999962747,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 545.2999999998137,
+      "stats": {
+        "observed": 17,
+        "superseded": 15,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated typed",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 504.29999999981374,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 548.2999999998137,
+      "stats": {
+        "observed": 17,
+        "superseded": 15,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated typed",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 737.8999999994412,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 778.3999999994412,
+      "stats": {
+        "observed": 24,
+        "superseded": 22,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated typed",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 750.3999999994412,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 792.1999999992549,
+      "stats": {
+        "observed": 24,
+        "superseded": 22,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated typed",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 507.5,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 551.2999999998137,
+      "stats": {
+        "observed": 17,
+        "superseded": 15,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated typed",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 516.5999999996275,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 556,
+      "stats": {
+        "observed": 17,
+        "superseded": 15,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated typed",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 750.7999999998137,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 794,
+      "stats": {
+        "observed": 24,
+        "superseded": 22,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated typed",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 751,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 795.2999999998137,
+      "stats": {
+        "observed": 24,
+        "superseded": 22,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated typed",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 505.59999999962747,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 547.5,
+      "stats": {
+        "observed": 17,
+        "superseded": 15,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated typed",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 501,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 541.7999999998137,
+      "stats": {
+        "observed": 17,
+        "superseded": 15,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated typed",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 746,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 792.2999999998137,
+      "stats": {
+        "observed": 24,
+        "superseded": 22,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated typed",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 736.0999999996275,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 783.6999999992549,
+      "stats": {
+        "observed": 24,
+        "superseded": 22,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated typed",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 501.79999999981374,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 545.0999999996275,
+      "stats": {
+        "observed": 17,
+        "superseded": 15,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated typed",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 515.7999999998137,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 558.7999999998137,
+      "stats": {
+        "observed": 17,
+        "superseded": 15,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated typed",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 750.5,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 796.2999999998137,
+      "stats": {
+        "observed": 24,
+        "superseded": 22,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated typed",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 751.7999999998137,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 796.2000000001863,
+      "stats": {
+        "observed": 25,
+        "superseded": 23,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated typed",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 502,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 548.9000000003725,
+      "stats": {
+        "observed": 17,
+        "superseded": 15,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated typed",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 505,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 550.3000000007451,
+      "stats": {
+        "observed": 17,
+        "superseded": 15,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated typed",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 748.7999999998137,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 789.2999999998137,
+      "stats": {
+        "observed": 24,
+        "superseded": 22,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated typed",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 726.9000000003725,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 775,
+      "stats": {
+        "observed": 24,
+        "superseded": 22,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated typed",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 516.0999999996275,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 557.2000000001863,
+      "stats": {
+        "observed": 17,
+        "superseded": 15,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated typed",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 501.70000000018626,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 545.0999999996275,
+      "stats": {
+        "observed": 17,
+        "superseded": 15,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated typed",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 751.1000000005588,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 796.7999999998137,
+      "stats": {
+        "observed": 25,
+        "superseded": 23,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated stable transcript",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 722.7999999998137,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 918.6000000005588,
+      "stats": {
+        "observed": 28,
+        "superseded": 26,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated stable transcript",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 314.59999999962747,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 506,
+      "stats": {
+        "observed": 16,
+        "superseded": 14,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated stable transcript",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 332,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 515.5,
+      "stats": {
+        "observed": 16,
+        "superseded": 14,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated stable transcript",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 749.2999999998137,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 945,
+      "stats": {
+        "observed": 29,
+        "superseded": 27,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated stable transcript",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 733.8000000007451,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 914.3000000007451,
+      "stats": {
+        "observed": 28,
+        "superseded": 26,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated stable transcript",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 308.3999999994412,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 501.29999999981374,
+      "stats": {
+        "observed": 16,
+        "superseded": 14,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated stable transcript",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 322,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 504,
+      "stats": {
+        "observed": 16,
+        "superseded": 14,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated stable transcript",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 729.7999999998137,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 914.2999999998137,
+      "stats": {
+        "observed": 28,
+        "superseded": 26,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated stable transcript",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 737.6000000005588,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 930.7000000001863,
+      "stats": {
+        "observed": 29,
+        "superseded": 27,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated stable transcript",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 314.09999999962747,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 508.29999999981374,
+      "stats": {
+        "observed": 16,
+        "superseded": 14,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated stable transcript",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 320.79999999981374,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 502,
+      "stats": {
+        "observed": 16,
+        "superseded": 14,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated stable transcript",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 734.9000000003725,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 924.4000000003725,
+      "stats": {
+        "observed": 28,
+        "superseded": 26,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated stable transcript",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 721.1000000005588,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 914.8000000007451,
+      "stats": {
+        "observed": 28,
+        "superseded": 26,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated stable transcript",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 317.40000000037253,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 505.70000000018626,
+      "stats": {
+        "observed": 16,
+        "superseded": 14,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated stable transcript",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 317.40000000037253,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 512.5,
+      "stats": {
+        "observed": 16,
+        "superseded": 14,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated stable transcript",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 720.1000000005588,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 914.7000000001863,
+      "stats": {
+        "observed": 28,
+        "superseded": 26,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated stable transcript",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 716.4000000003725,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 909.3000000007451,
+      "stats": {
+        "observed": 28,
+        "superseded": 26,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated stable transcript",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 320.70000000018626,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 501.79999999981374,
+      "stats": {
+        "observed": 16,
+        "superseded": 14,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated stable transcript",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 315.30000000074506,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 509.70000000018626,
+      "stats": {
+        "observed": 16,
+        "superseded": 14,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated stable transcript",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 749.1000000005588,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 930.5,
+      "stats": {
+        "observed": 23,
+        "superseded": 21,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated stable transcript",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 720,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 913.9000000003725,
+      "stats": {
+        "observed": 28,
+        "superseded": 26,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated stable transcript",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 318.29999999981374,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 512.2999999998137,
+      "stats": {
+        "observed": 16,
+        "superseded": 14,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated stable transcript",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 317.59999999962747,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 510,
+      "stats": {
+        "observed": 16,
+        "superseded": 14,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated stable transcript",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 730.9000000003725,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 911.2000000001863,
+      "stats": {
+        "observed": 28,
+        "superseded": 26,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated corrected transcript",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 724.9000000003725,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 920.9000000003725,
+      "stats": {
+        "observed": 28,
+        "superseded": 26,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated corrected transcript",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 531.4000000003725,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 1112.9000000003725,
+      "stats": {
+        "observed": 20,
+        "superseded": 17,
+        "requests": 2,
+        "aborted": 1,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated corrected transcript",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 502.20000000018626,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 697.7000000001863,
+      "stats": {
+        "observed": 22,
+        "superseded": 19,
+        "requests": 2,
+        "aborted": 1,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated corrected transcript",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 718.7000000001863,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 911.1000000005588,
+      "stats": {
+        "observed": 28,
+        "superseded": 26,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated corrected transcript",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 718.5,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 913.0999999996275,
+      "stats": {
+        "observed": 28,
+        "superseded": 26,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated corrected transcript",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 513.5999999996275,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 706.4000000003725,
+      "stats": {
+        "observed": 21,
+        "superseded": 18,
+        "requests": 2,
+        "aborted": 1,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated corrected transcript",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 515.4000000003725,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 699.2000000001863,
+      "stats": {
+        "observed": 21,
+        "superseded": 18,
+        "requests": 2,
+        "aborted": 1,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated corrected transcript",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 733.3999999994412,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 929.1000000005588,
+      "stats": {
+        "observed": 28,
+        "superseded": 26,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated corrected transcript",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 749.2000000001863,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 930.2000000001863,
+      "stats": {
+        "observed": 29,
+        "superseded": 27,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated corrected transcript",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 510.69999999925494,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 711.2000000001863,
+      "stats": {
+        "observed": 22,
+        "superseded": 19,
+        "requests": 2,
+        "aborted": 1,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated corrected transcript",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 508,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 697.3000000007451,
+      "stats": {
+        "observed": 21,
+        "superseded": 18,
+        "requests": 2,
+        "aborted": 1,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated corrected transcript",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 737.5999999996275,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 918.0999999996275,
+      "stats": {
+        "observed": 28,
+        "superseded": 26,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated corrected transcript",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 751.5,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 939.5999999996275,
+      "stats": {
+        "observed": 29,
+        "superseded": 27,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated corrected transcript",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 502.59999999962747,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 685.5,
+      "stats": {
+        "observed": 21,
+        "superseded": 18,
+        "requests": 2,
+        "aborted": 1,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated corrected transcript",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 510.29999999981374,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 701.7999999998137,
+      "stats": {
+        "observed": 21,
+        "superseded": 18,
+        "requests": 2,
+        "aborted": 1,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated corrected transcript",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 731.6999999992549,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 919.7999999998137,
+      "stats": {
+        "observed": 28,
+        "superseded": 26,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated corrected transcript",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 733,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 928.7999999998137,
+      "stats": {
+        "observed": 28,
+        "superseded": 26,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated corrected transcript",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 508.69999999925494,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 728.8999999994412,
+      "stats": {
+        "observed": 22,
+        "superseded": 19,
+        "requests": 2,
+        "aborted": 1,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated corrected transcript",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 514.7999999998137,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 711.5999999996275,
+      "stats": {
+        "observed": 22,
+        "superseded": 19,
+        "requests": 2,
+        "aborted": 1,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated corrected transcript",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 748.3000000007451,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 929.7000000001863,
+      "stats": {
+        "observed": 29,
+        "superseded": 27,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated corrected transcript",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 723.2000000001863,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 915.7000000001863,
+      "stats": {
+        "observed": 28,
+        "superseded": 26,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated corrected transcript",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 502.40000000037253,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 694.2000000001863,
+      "stats": {
+        "observed": 21,
+        "superseded": 18,
+        "requests": 2,
+        "aborted": 1,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated corrected transcript",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 501.6000000005588,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 695,
+      "stats": {
+        "observed": 22,
+        "superseded": 19,
+        "requests": 2,
+        "aborted": 1,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated corrected transcript",
+      "mode": "sequential",
+      "status": "applied",
+      "latencyMs": 736,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 927.0999999996275,
+      "stats": {
+        "observed": 28,
+        "superseded": 26,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 0,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated moving control",
+      "mode": "sequential",
+      "status": "stale",
+      "latencyMs": 752.7999999998137,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 795.3999999994412,
+      "stats": {
+        "observed": 25,
+        "superseded": 23,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 1,
+        "actions": 0,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated moving control",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 629.2000000001863,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 676.3000000007451,
+      "stats": {
+        "observed": 21,
+        "superseded": 18,
+        "requests": 2,
+        "aborted": 0,
+        "stale": 1,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated moving control",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 634.2000000001863,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 682.4000000003725,
+      "stats": {
+        "observed": 21,
+        "superseded": 18,
+        "requests": 2,
+        "aborted": 0,
+        "stale": 1,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated moving control",
+      "mode": "sequential",
+      "status": "stale",
+      "latencyMs": 735,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 779.7000000001863,
+      "stats": {
+        "observed": 24,
+        "superseded": 22,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 1,
+        "actions": 0,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated moving control",
+      "mode": "sequential",
+      "status": "stale",
+      "latencyMs": 749.0999999996275,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 793.2999999998137,
+      "stats": {
+        "observed": 24,
+        "superseded": 22,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 1,
+        "actions": 0,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated moving control",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 646,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 693.9000000003725,
+      "stats": {
+        "observed": 21,
+        "superseded": 18,
+        "requests": 2,
+        "aborted": 0,
+        "stale": 1,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated moving control",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 650.8999999994412,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 697.0999999996275,
+      "stats": {
+        "observed": 21,
+        "superseded": 18,
+        "requests": 2,
+        "aborted": 0,
+        "stale": 1,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated moving control",
+      "mode": "sequential",
+      "status": "stale",
+      "latencyMs": 749.5,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 794.2000000001863,
+      "stats": {
+        "observed": 24,
+        "superseded": 22,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 1,
+        "actions": 0,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated moving control",
+      "mode": "sequential",
+      "status": "stale",
+      "latencyMs": 729.2999999998137,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 779.9000000003725,
+      "stats": {
+        "observed": 24,
+        "superseded": 22,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 1,
+        "actions": 0,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated moving control",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 652.3000000007451,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 695.5,
+      "stats": {
+        "observed": 21,
+        "superseded": 18,
+        "requests": 2,
+        "aborted": 0,
+        "stale": 1,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated moving control",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 650.9000000003725,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 692.2000000001863,
+      "stats": {
+        "observed": 21,
+        "superseded": 18,
+        "requests": 2,
+        "aborted": 0,
+        "stale": 1,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated moving control",
+      "mode": "sequential",
+      "status": "stale",
+      "latencyMs": 764.5999999996275,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 814.5,
+      "stats": {
+        "observed": 25,
+        "superseded": 23,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 1,
+        "actions": 0,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated moving control",
+      "mode": "sequential",
+      "status": "stale",
+      "latencyMs": 750.1000000005588,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 795.2000000001863,
+      "stats": {
+        "observed": 24,
+        "superseded": 22,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 1,
+        "actions": 0,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated moving control",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 646.5,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 697,
+      "stats": {
+        "observed": 21,
+        "superseded": 18,
+        "requests": 2,
+        "aborted": 0,
+        "stale": 1,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated moving control",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 635.3999999994412,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 679.8000000007451,
+      "stats": {
+        "observed": 21,
+        "superseded": 18,
+        "requests": 2,
+        "aborted": 0,
+        "stale": 1,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated moving control",
+      "mode": "sequential",
+      "status": "stale",
+      "latencyMs": 750.4000000003725,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 794.7999999998137,
+      "stats": {
+        "observed": 25,
+        "superseded": 23,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 1,
+        "actions": 0,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated moving control",
+      "mode": "sequential",
+      "status": "stale",
+      "latencyMs": 751,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 795.7000000001863,
+      "stats": {
+        "observed": 24,
+        "superseded": 22,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 1,
+        "actions": 0,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated moving control",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 639,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 683.6000000005588,
+      "stats": {
+        "observed": 21,
+        "superseded": 18,
+        "requests": 2,
+        "aborted": 0,
+        "stale": 1,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated moving control",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 633.7999999998137,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 675,
+      "stats": {
+        "observed": 21,
+        "superseded": 18,
+        "requests": 2,
+        "aborted": 0,
+        "stale": 1,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated moving control",
+      "mode": "sequential",
+      "status": "stale",
+      "latencyMs": 750.7000000001863,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 794.4000000003725,
+      "stats": {
+        "observed": 24,
+        "superseded": 22,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 1,
+        "actions": 0,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated moving control",
+      "mode": "sequential",
+      "status": "stale",
+      "latencyMs": 748.8999999994412,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 796,
+      "stats": {
+        "observed": 24,
+        "superseded": 22,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 1,
+        "actions": 0,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated moving control",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 633.7000000001863,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 679.6000000005588,
+      "stats": {
+        "observed": 21,
+        "superseded": 18,
+        "requests": 2,
+        "aborted": 0,
+        "stale": 1,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated moving control",
+      "mode": "pipeline",
+      "status": "applied",
+      "latencyMs": 619.5,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 668.3999999994412,
+      "stats": {
+        "observed": 21,
+        "superseded": 18,
+        "requests": 2,
+        "aborted": 0,
+        "stale": 1,
+        "actions": 1,
+        "peakInFlight": 1
+      }
+    },
+    {
+      "case": "Simulated moving control",
+      "mode": "sequential",
+      "status": "stale",
+      "latencyMs": 736.2000000001863,
+      "appliedBeforeCommit": false,
+      "passed": true,
+      "elapsedMs": 779.6000000005588,
+      "stats": {
+        "observed": 24,
+        "superseded": 22,
+        "requests": 1,
+        "aborted": 0,
+        "stale": 1,
+        "actions": 0,
+        "peakInFlight": 1
+      }
+    }
+  ],
+  "chromium": "149.0.7827.55"
+}
